@@ -1,48 +1,50 @@
 // src/components/Footer/Footer.js
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowUp, FiStar, FiFacebook, FiInstagram, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import { FiInstagram, FiMessageCircle, FiMail } from 'react-icons/fi';
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const currentYear = new Date().getFullYear();
 
-  // Replace invalid href values with actual links or buttons
   const socialLinks = [
-    { icon: FiFacebook, href: "https://facebook.com/ostar", label: 'Facebook' },
-    { icon: FiTwitter, href: "https://twitter.com/ostar", label: 'Twitter' },
-    { icon: FiInstagram, href: "https://instagram.com/ostar", label: 'Instagram' },
-    { icon: FiLinkedin, href: "https://linkedin.com/company/ostar", label: 'LinkedIn' }
+    {
+      icon: FiInstagram,
+      href: "https://instagram.com/bisrat.official",
+      label: 'Instagram'
+    },
+    {
+      // Using a different icon for TikTok since FiTiktok doesn't exist
+      icon: FiMessageCircle,
+      href: "https://tiktok.com/@bisrat.official",
+      label: 'TikTok'
+    },
+    {
+      icon: FiMessageCircle,
+      href: "https://wa.me/251912345678",
+      label: 'WhatsApp'
+    },
+    {
+      icon: FiMail,
+      href: "mailto:hello@bisrat.com",
+      label: 'Email'
+    }
   ];
 
   return (
     <footer className="bg-gray-900 text-white">
-      <div className="container mx-auto px-6 py-12">
+      <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-4 gap-8">
-          {/* Company Info */}
+          {/* Brand Info */}
           <div className="md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="relative">
-                <div className="w-10 h-10 bg-primary-gold rounded-full flex items-center justify-center">
-                  <FiStar className="text-white" size={20} />
-                </div>
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-primary-blue rounded-full border-2 border-gray-900"></div>
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-pink to-primary-coral rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-lg">B</span>
               </div>
-              <div>
-                <span className="text-xl font-bold block leading-tight">
-                  OSTAR
-                </span>
-                <span className="text-xs text-primary-gold font-medium block leading-tight">
-                  ADVERT & EVENT ORGANIZER
-                </span>
-              </div>
+              <span className="text-xl font-bold font-poppins">Bisrat</span>
             </div>
             <p className="text-gray-400 mb-6 max-w-md leading-relaxed">
-              Creating unforgettable experiences and impactful advertising campaigns in Addis Ababa, Ethiopia. 
-              We transform your vision into reality with creativity and precision.
+              Your trusted TikTok influencer bringing you the best beauty & lifestyle products. 
+              Quality guaranteed, customer satisfaction ensured.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social, index) => (
@@ -52,7 +54,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
-                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary-gold hover:text-gray-900 transition-all"
+                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary-pink hover:text-white transition-all"
                 >
                   <social.icon size={18} />
                 </motion.a>
@@ -64,11 +66,11 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              {['Home', 'About', 'Services', 'Portfolio', 'Testimonials', 'Contact'].map((item) => (
+              {['Home', 'About', 'Products', 'Reviews', 'Contact'].map((item) => (
                 <li key={item}>
                   <a 
                     href={`#${item.toLowerCase()}`}
-                    className="text-gray-400 hover:text-primary-gold transition-colors"
+                    className="text-gray-400 hover:text-primary-pink transition-colors"
                   >
                     {item}
                   </a>
@@ -81,11 +83,10 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
             <div className="space-y-3 text-gray-400">
-              <p>Bole Road</p>
-              <p>Addis Ababa, Ethiopia</p>
-              <p>info@ostaradvert.com</p>
-              <p>+251 91 234 5678</p>
-              <p>Mon - Fri: 9:00 - 18:00</p>
+              <p>📱 +251 91 234 5678</p>
+              <p>📧 hello@bisrat.com</p>
+              <p>🕒 9:00 AM - 9:00 PM</p>
+              <p>📍 Addis Ababa, Ethiopia</p>
             </div>
           </div>
         </div>
@@ -93,35 +94,19 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-400 text-sm">
-            © {currentYear} OSTAR ADVERT & EVENT ORGANIZER. All rights reserved.
+            © {currentYear} Bisrat. All rights reserved.
           </p>
           
           <div className="flex items-center space-x-6 mt-4 md:mt-0">
-            <button 
-              onClick={() => console.log('Privacy Policy clicked')}
-              className="text-gray-400 hover:text-primary-gold text-sm transition-colors"
-            >
+            <span className="text-gray-400 hover:text-primary-pink text-sm transition-colors cursor-pointer">
               Privacy Policy
-            </button>
-            <button 
-              onClick={() => console.log('Terms of Service clicked')}
-              className="text-gray-400 hover:text-primary-gold text-sm transition-colors"
-            >
+            </span>
+            <span className="text-gray-400 hover:text-primary-pink text-sm transition-colors cursor-pointer">
               Terms of Service
-            </button>
+            </span>
           </div>
         </div>
       </div>
-
-      {/* Scroll to Top */}
-      <motion.button
-        onClick={scrollToTop}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-gold rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all z-40"
-      >
-        <FiArrowUp size={20} className="text-gray-900" />
-      </motion.button>
     </footer>
   );
 };
