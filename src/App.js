@@ -3,9 +3,12 @@ import React from 'react';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
-import Products from './components/Products/Products';
+import Programs from './components/Programs/Programs';
+import Admissions from './components/Admissions/Admissions';
+import News from './components/News/News';
+import Gallery from './components/Gallery/Gallery';
+import Staff from './components/Staff/Staff';
 import Testimonials from './components/Testimonials/Testimonials';
-import Delivery from './components/Delivery/Delivery';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 
@@ -13,13 +16,16 @@ import './index.css';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white font-nunito">
+    <div className="min-h-screen bg-white font-lato">
       <Header />
       <Hero />
       <About />
-      <Products />
+      <Programs />
+      <Admissions />
+      <News />
+      <Gallery />
+      <Staff />
       <Testimonials />
-      <Delivery />
       <Contact />
       <Footer />
       
@@ -30,21 +36,9 @@ function App() {
 }
 
 // WhatsApp Floating Component
-const TelegramFloat = () => (
-  <a
-    href="https://t.me/bisratofficial"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-  >
-    <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.139c-.174-.845-1.01-1.5-1.99-1.5-.232 0-.464.032-.696.096l-2.724.9c-.696.232-1.392.348-2.088.348s-1.392-.116-2.088-.348l-2.724-.9c-.232-.064-.464-.096-.696-.096-.98 0-1.816.655-1.99 1.5L2 16.861c.174.845 1.01 1.5 1.99 1.5.232 0 .464-.032.696-.096l2.724-.9c.696-.232 1.392-.348 2.088-.348s1.392.116 2.088.348l2.724.9c.232.064.464.096.696.096.98 0 1.816-.655 1.99-1.5L20 8.139z"/>
-    </svg>
-  </a>
-);
 const WhatsAppFloat = () => (
   <a
-    href="https://wa.me/251912345678?text=Hi%20Bisrat!%20I%20want%20to%20order%20a%20product"
+    href="https://wa.me/251912345678?text=Hello%20Ifa%20Boru%20School!%20I%20have%20an%20inquiry"
     target="_blank"
     rel="noopener noreferrer"
     className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
@@ -54,4 +48,5 @@ const WhatsAppFloat = () => (
     </svg>
   </a>
 );
+
 export default App;

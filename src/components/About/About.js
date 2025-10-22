@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiCheck, FiUsers, FiStar, FiPackage } from 'react-icons/fi';
+import { FiTarget, FiEye, FiHeart, FiAward } from 'react-icons/fi';
 
 const About = () => {
   const [ref, inView] = useInView({
@@ -10,21 +10,26 @@ const About = () => {
     triggerOnce: true
   });
 
-  const stats = [
-    { icon: FiUsers, number: '50K+', label: 'Followers' },
-    { icon: FiStar, number: '4.9', label: 'Rating' },
-    { icon: FiPackage, number: '500+', label: 'Products Sold' }
-  ];
-
-  const features = [
-    '100% Authentic Products',
-    'Fast Delivery',
-    'Secure Payment',
-    '24/7 Customer Support'
+  const values = [
+    {
+      icon: FiTarget,
+      title: 'Our Mission',
+      description: 'To provide quality education that nurtures intellectual curiosity, character development, and lifelong learning skills.'
+    },
+    {
+      icon: FiEye,
+      title: 'Our Vision',
+      description: 'To be a leading educational institution that shapes future leaders and responsible global citizens.'
+    },
+    {
+      icon: FiHeart,
+      title: 'Our Values',
+      description: 'Excellence, Integrity, Respect, and Community are the core values that guide our educational approach.'
+    }
   ];
 
   return (
-    <section id="about" ref={ref} className="py-16 bg-white">
+    <section id="about" ref={ref} className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
@@ -33,109 +38,105 @@ const About = () => {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6 font-poppins">
-              Hey, I'm Bisrat! 👋
+            <h2 className="text-4xl font-bold text-gray-800 mb-6 font-poppins">
+              About Ifa Boru School
             </h2>
             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              Welcome to my world of beauty and lifestyle! As your trusted TikTok influencer, 
-              I test and review hundreds of products to bring you only the best. I believe 
-              in quality, authenticity, and making sure you get exactly what you pay for.
+              Established in 1995, Ifa Boru School has been at the forefront of providing 
+              quality education in Addis Ababa. We offer a comprehensive educational program 
+              from Kindergarten through Secondary School, focusing on academic excellence 
+              and character development.
             </p>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              Every product you see here has been personally tested and approved by me. 
-              From skincare to fashion accessories, I'm here to help you discover amazing 
-              products that actually work!
+              Our dedicated faculty and modern facilities create an environment where 
+              students can thrive academically, socially, and emotionally. We believe 
+              in nurturing each child's unique potential while instilling strong moral 
+              values and a love for learning.
             </p>
 
-            {/* Features */}
-            <div className="space-y-3 mb-8">
-              {features.map((feature, index) => (
+            {/* Core Values */}
+            <div className="space-y-6">
+              {values.map((value, index) => (
                 <motion.div
-                  key={feature}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: index * 0.1 + 0.5 }}
-                  className="flex items-center gap-3"
-                >
-                  <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <FiCheck className="text-white text-sm" />
-                  </div>
-                  <span className="text-gray-700">{feature}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
+                  key={value.title}
                   initial={{ opacity: 0, y: 30 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: index * 0.2 + 0.8 }}
-                  className="text-center"
+                  transition={{ delay: index * 0.2 + 0.5 }}
+                  className="flex items-start gap-4"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary-pink to-primary-coral rounded-full flex items-center justify-center mx-auto mb-3">
-                    <stat.icon className="text-white" size={20} />
+                  <div className="w-12 h-12 bg-primary-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                    <value.icon size={24} className="text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-800 mb-1">
-                    {stat.number}
-                  </div>
-                  <div className="text-sm text-gray-600">
-                    {stat.label}
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                      {value.title}
+                    </h3>
+                    <p className="text-gray-600">
+                      {value.description}
+                    </p>
                   </div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* Image Gallery */}
+          {/* Image/Visual Content */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid grid-cols-2 gap-4"
+            className="relative"
           >
-            <motion.div 
-              className="aspect-square bg-gray-200 rounded-2xl overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                alt="Beauty Products"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-            <motion.div 
-              className="aspect-square bg-gray-200 rounded-2xl overflow-hidden mt-8"
-              whileHover={{ scale: 1.05 }}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                alt="Fashion Accessories"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-            <motion.div 
-              className="aspect-square bg-gray-200 rounded-2xl overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                alt="Skincare"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-            <motion.div 
-              className="aspect-square bg-gray-200 rounded-2xl overflow-hidden mt-8"
-              whileHover={{ scale: 1.05 }}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                alt="Lifestyle"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4">
+                <motion.div 
+                  className="aspect-square bg-gray-200 rounded-2xl overflow-hidden"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <img 
+                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="School Campus"
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+                <motion.div 
+                  className="aspect-video bg-gray-200 rounded-2xl overflow-hidden"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <img 
+                    src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Classroom"
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+              </div>
+              <div className="space-y-4 pt-8">
+                <motion.div 
+                  className="aspect-video bg-gray-200 rounded-2xl overflow-hidden"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <img 
+                    src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Science Lab"
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+                <motion.div 
+                  className="aspect-square bg-gray-200 rounded-2xl overflow-hidden"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <img 
+                    src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Library"
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+              </div>
+            </div>
+            
+            {/* Accent Elements */}
+            <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-accent-yellow rounded-2xl opacity-20"></div>
+            <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary-blue rounded-2xl opacity-10"></div>
           </motion.div>
         </div>
       </div>

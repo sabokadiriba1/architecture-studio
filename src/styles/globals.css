@@ -1,5 +1,5 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,7 +7,7 @@
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -15,12 +15,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FF69B4;
-  border-radius: 3px;
+  background: #1E40AF;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF1493;
+  background: #1E3A8A;
 }
 
 /* Smooth scrolling */
@@ -40,43 +40,7 @@ html {
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes bounceGentle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-/* Custom component styles */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
 /* Ensure proper font loading */
 body {
-  font-family: 'Nunito', sans-serif;
-}
-
-/* Custom button styles */
-.btn-primary {
-  @apply bg-gradient-to-r from-primary-pink to-primary-coral text-white font-semibold py-3 px-6 rounded-full hover:shadow-lg transition-all duration-300;
-}
-
-.btn-secondary {
-  @apply border-2 border-primary-pink text-primary-pink font-semibold py-3 px-6 rounded-full hover:bg-primary-pink hover:text-white transition-all duration-300;
+  font-family: 'Lato', sans-serif;
 }
