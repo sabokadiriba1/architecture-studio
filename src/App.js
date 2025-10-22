@@ -1,13 +1,15 @@
-// App.js
+// src/App.js
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
 import Services from './components/Services/Services';
-import Projects from './components/Projects/Projects';
+import Portfolio from './components/Portfolio/Portfolio';
 import Testimonials from './components/Testimonials/Testimonials';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+
+import './index.css';
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -26,7 +28,7 @@ function App() {
       <Hero />
       <About />
       <Services />
-      <Projects />
+      <Portfolio />
       <Testimonials />
       <Contact />
       <Footer />

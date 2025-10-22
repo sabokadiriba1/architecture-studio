@@ -1,8 +1,8 @@
-// components/Contact.js
+// src/components/Contact/Contact.js
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiMail, FiPhone, FiMapPin, FiSend } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi';
 
 const Contact = () => {
   const [ref, inView] = useInView({
@@ -13,7 +13,8 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: '',
+    phone: '',
+    service: '',
     message: ''
   });
 
@@ -21,6 +22,14 @@ const Contact = () => {
     e.preventDefault();
     // Handle form submission
     console.log('Form submitted:', formData);
+    alert('Thank you for your message! We will get back to you soon.');
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      service: '',
+      message: ''
+    });
   };
 
   const handleChange = (e) => {
@@ -34,25 +43,31 @@ const Contact = () => {
     {
       icon: FiMail,
       title: 'Email Us',
-      info: 'info@bazrchitect.com',
-      link: 'mailto:info@bazrchitect.com'
+      info: 'info@ostaradvert.com',
+      link: 'mailto:info@ostaradvert.com'
     },
     {
       icon: FiPhone,
       title: 'Call Us',
-      info: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
+      info: '+251 91 234 5678',
+      link: 'tel:+251912345678'
     },
     {
       icon: FiMapPin,
       title: 'Visit Us',
-      info: '123 Design Street, New York, NY 10001',
+      info: 'Bole Road, Addis Ababa, Ethiopia',
       link: 'https://maps.google.com'
     }
   ];
 
+  const socialLinks = [
+    { icon: FiFacebook, href: '#', label: 'Facebook' },
+    { icon: FiInstagram, href: '#', label: 'Instagram' },
+    { icon: FiLinkedin, href: '#', label: 'LinkedIn' }
+  ];
+
   return (
-    <section id="contact" ref={ref} className="py-20 bg-gray-50 dark:bg-gray-800">
+    <section id="contact" ref={ref} className="py-20 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -60,10 +75,10 @@ const Contact = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4">
-            Let's Create Something Amazing
+            Get In Touch
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Ready to bring your vision to life? Get in touch with our team to discuss your project.
+            Ready to create something amazing? Let's discuss your project and bring your vision to life.
           </p>
         </motion.div>
 
@@ -75,7 +90,7 @@ const Contact = () => {
             transition={{ delay: 0.2 }}
           >
             <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8">
-              Get in Touch
+              Let's Start a Conversation
             </h3>
 
             <div className="space-y-6 mb-8">
@@ -87,10 +102,10 @@ const Contact = () => {
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.3 + index * 0.1 }}
                   whileHover={{ x: 10 }}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-gray-900 hover:shadow-lg transition-all duration-300 group"
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-800 hover:shadow-lg transition-all duration-300 group"
                 >
                   <div className="w-12 h-12 bg-primary-gold rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <item.icon size={20} className="text-gray-900" />
+                    <item.icon size={20} className="text-white" />
                   </div>
                   <div>
                     <div className="font-semibold text-gray-800 dark:text-white">
@@ -104,12 +119,33 @@ const Contact = () => {
               ))}
             </div>
 
+            {/* Social Links */}
+            <div className="mb-8">
+              <h4 className="font-semibold text-gray-800 dark:text-white mb-4">Follow Us</h4>
+              <div className="flex space-x-4">
+                {socialLinks.map((social, index) => (
+                  <motion.a
+                    key={social.label}
+                    href={social.href}
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ delay: 0.6 + index * 0.1 }}
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    className="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-gold hover:text-white transition-all"
+                  >
+                    <social.icon size={18} />
+                  </motion.a>
+                ))}
+              </div>
+            </div>
+
             {/* Map Placeholder */}
-            <div className="bg-white dark:bg-gray-900 rounded-2xl p-4 h-64">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-4 h-64">
               <div className="w-full h-full bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center">
                 <div className="text-center">
                   <FiMapPin size={32} className="mx-auto text-gray-400 mb-2" />
-                  <p className="text-gray-500 dark:text-gray-400">Interactive Map</p>
+                  <p className="text-gray-500 dark:text-gray-400">Office Location Map</p>
+                  <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">Bole Road, Addis Ababa</p>
                 </div>
               </div>
             </div>
@@ -133,7 +169,7 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
                     placeholder="Your full name"
                   />
                 </div>
@@ -147,30 +183,45 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
                     placeholder="your.email@example.com"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
-                  Project Type *
-                </label>
-                <select
-                  name="projectType"
-                  value={formData.projectType}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
-                >
-                  <option value="">Select project type</option>
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
-                  <option value="interior">Interior Design</option>
-                  <option value="urban">Urban Planning</option>
-                  <option value="other">Other</option>
-                </select>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
+                    placeholder="+251 ___ ______"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
+                    Service Interested In *
+                  </label>
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all"
+                  >
+                    <option value="">Select a service</option>
+                    <option value="event-planning">Event Planning & Management</option>
+                    <option value="branding">Branding & Advertising</option>
+                    <option value="product-launch">Product Launches</option>
+                    <option value="corporate-events">Corporate Events</option>
+                    <option value="promotional">Promotional Campaigns</option>
+                  </select>
+                </div>
               </div>
 
               <div>
@@ -183,8 +234,8 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all resize-none"
-                  placeholder="Tell us about your project, timeline, and budget..."
+                  className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all resize-none"
+                  placeholder="Tell us about your project, goals, and timeline..."
                 />
               </div>
 
@@ -192,12 +243,24 @@ const Contact = () => {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-primary-gold text-gray-900 py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-300"
+                className="w-full bg-primary-gold text-gray-900 py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-300 text-lg"
               >
                 Send Message
                 <FiSend size={18} />
               </motion.button>
             </form>
+
+            {/* Quick Response Note */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.8 }}
+              className="mt-6 p-4 bg-primary-blue/10 rounded-2xl border border-primary-blue/20"
+            >
+              <p className="text-sm text-primary-blue dark:text-primary-gold text-center">
+                We typically respond to all inquiries within 2-4 business hours.
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </div>

@@ -1,25 +1,27 @@
 // tailwind.config.js
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
         primary: {
-          gold: '#D4AF37',
-          'gold-light': '#F4E4A6',
-          'dark-green': '#1A3C34',
-          'dark-green-light': '#2D5A4E'
+          blue: '#1E3A8A',
+          'blue-dark': '#0F1E4D',
+          gold: '#F59E0B',
+          'gold-light': '#FBBF24'
         }
       },
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
-        lato: ['Lato', 'sans-serif']
+        poppins: ['Poppins', 'sans-serif'],
+        lato: ['Lato', 'sans-serif'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.8s ease-in-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'scale-in': 'scaleIn 0.5s ease-out'
+        'fade-in-up': 'fadeInUp 0.6s ease-out',
+        'slide-in-left': 'slideInLeft 0.6s ease-out',
+        'pulse-gold': 'pulseGold 2s infinite',
       }
     },
   },

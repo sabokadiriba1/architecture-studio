@@ -1,4 +1,4 @@
-// hooks/useIntersectionObserver.js
+// src/hooks/useIntersectionObserver.js
 import { useState, useEffect, useRef } from 'react';
 
 export const useIntersectionObserver = (options = {}) => {
