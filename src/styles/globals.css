@@ -1,5 +1,5 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -15,12 +15,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E40AF;
+  background: #00C2FF;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1E3A8A;
+  background: #0099CC;
 }
 
 /* Smooth scrolling */
@@ -29,18 +29,32 @@ html {
 }
 
 /* Custom animations */
-@keyframes fadeIn {
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    box-shadow: 0 0 20px #00C2FF;
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    box-shadow: 0 0 30px #00C2FF, 0 0 40px #00C2FF;
   }
 }
 
 /* Ensure proper font loading */
 body {
-  font-family: 'Lato', sans-serif;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom component styles */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }

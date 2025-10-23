@@ -1,5 +1,6 @@
 // tailwind.config.js
 module.exports = {
+  darkMode: 'class', // Add this line - it was missing!
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
@@ -7,25 +8,22 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          pink: '#FF69B4',
-          'pink-light': '#FFB6C1',
-          coral: '#FF7F50',
-          'coral-light': '#FFA07A'
+          blue: '#0A2540',
+          'blue-dark': '#061A2A',
+          'blue-light': '#0D2E4D'
         },
         accent: {
-          gold: '#FFD700',
-          blue: '#87CEEB'
+          cyan: '#00C2FF',
+          'cyan-light': '#33CEFF'
         }
       },
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
-        lato: ['Lato', 'sans-serif'],
-        nunito: ['Nunito', 'sans-serif']
+        inter: ['Inter', 'sans-serif'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-in',
-        'slide-up': 'slideUp 0.8s ease-out',
-        'bounce-gentle': 'bounceGentle 2s infinite'
+        'float': 'float 6s ease-in-out infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
       }
     },
   },

@@ -1,18 +1,33 @@
 // src/components/Hero/Hero.js
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiBook, FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight, FiCode, FiSmartphone, FiGlobe } from 'react-icons/fi';
 
 const Hero = () => {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary-blue to-primary-blue-dark">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{
-          backgroundImage: 'url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")'
-        }}
-      ></div>
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-accent-cyan rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0, 1, 0],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+      </div>
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center text-white">
@@ -28,18 +43,18 @@ const Hero = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 mb-8 border border-white/20"
           >
-            <FiBook className="text-accent-yellow" />
-            <span className="text-sm font-medium">Since 1995</span>
+            <div className="w-2 h-2 bg-accent-cyan rounded-full animate-pulse"></div>
+            <span className="text-sm font-medium">We Build Smart Digital Solutions</span>
           </motion.div>
 
           <motion.h1 
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight font-roboto"
+            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight font-poppins"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            Shaping Bright Minds
-            <span className="block text-accent-yellow">for the Future</span>
+            Transform Your
+            <span className="block text-accent-cyan">Digital Presence</span>
           </motion.h1>
           
           <motion.p 
@@ -48,7 +63,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
           >
-            Providing quality education from Kindergarten through Secondary School in a nurturing and innovative learning environment.
+            Professional websites that drive results. From business platforms to personal brands, 
+            we create digital experiences that convert visitors into customers.
           </motion.p>
           
           <motion.div
@@ -58,26 +74,28 @@ const Hero = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <motion.a
-              href="#about"
+              href="https://t.me/DirTeckOfficial"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-accent-yellow text-gray-900 px-8 py-4 rounded-full font-semibold flex items-center gap-3 group text-lg"
+              className="bg-accent-cyan text-primary-blue px-8 py-4 rounded-full font-semibold flex items-center gap-3 group text-lg"
             >
-              Learn More
+              Let's Build Your Website
               <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </motion.a>
             
             <motion.a
-              href="#admissions"
+              href="#products"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-all duration-300"
+              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary-blue transition-all duration-300"
             >
-              Apply Now
+              View Our Products
             </motion.a>
           </motion.div>
 
-          {/* Quick Stats */}
+          {/* Features */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,16 +103,16 @@ const Hero = () => {
             className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-white/20 max-w-2xl mx-auto"
           >
             {[
-              { number: '500+', label: 'Students' },
-              { number: '40+', label: 'Teachers' },
-              { number: '25+', label: 'Years Excellence' }
-            ].map((stat, index) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-accent-yellow mb-2">
-                  {stat.number}
+              { icon: FiGlobe, label: 'Web Development' },
+              { icon: FiSmartphone, label: 'Mobile Responsive' },
+              { icon: FiCode, label: 'Modern Tech Stack' }
+            ].map((feature, index) => (
+              <div key={feature.label} className="text-center">
+                <div className="w-12 h-12 bg-accent-cyan/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                  <feature.icon className="text-accent-cyan" size={24} />
                 </div>
-                <div className="text-sm text-gray-300 uppercase tracking-wide">
-                  {stat.label}
+                <div className="text-sm text-gray-300">
+                  {feature.label}
                 </div>
               </div>
             ))}
@@ -114,7 +132,7 @@ const Hero = () => {
           transition={{ duration: 2, repeat: Infinity }}
           className="text-white text-center"
         >
-          <div className="text-sm mb-2">Scroll Down</div>
+          <div className="text-sm mb-2">Scroll to Explore</div>
           <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center mx-auto">
             <div className="w-1 h-3 bg-white rounded-full mt-2"></div>
           </div>

@@ -1,9 +1,9 @@
 // src/components/Header/Header.js
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiBook } from 'react-icons/fi';
+import { FiMenu, FiX, FiCode, FiSun, FiMoon } from 'react-icons/fi';
 
-const Header = () => {
+const Header = ({ darkMode, setDarkMode }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -17,10 +17,10 @@ const Header = () => {
 
   const navItems = [
     { name: 'Home', href: '#home' },
+    { name: 'Services', href: '#services' },
+    { name: 'Products', href: '#products' },
+    { name: 'Portfolio', href: '#portfolio' },
     { name: 'About', href: '#about' },
-    { name: 'Programs', href: '#programs' },
-    { name: 'Admissions', href: '#admissions' },
-    { name: 'News', href: '#news' },
     { name: 'Contact', href: '#contact' }
   ];
 
@@ -30,7 +30,7 @@ const Header = () => {
       animate={{ y: 0 }}
       className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-white/95 backdrop-blur-md shadow-lg' 
+          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg' 
           : 'bg-transparent'
       }`}
     >
@@ -41,15 +41,15 @@ const Header = () => {
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-3"
           >
-            <div className="w-10 h-10 bg-primary-blue rounded-full flex items-center justify-center">
-              <FiBook className="text-white" size={20} />
+            <div className="w-10 h-10 bg-gradient-to-br from-primary-blue to-accent-cyan rounded-full flex items-center justify-center">
+              <FiCode className="text-white" size={20} />
             </div>
             <div className="text-left">
-              <span className="text-xl font-bold text-gray-800 font-poppins block leading-tight">
-                Ifa Boru
+              <span className="text-xl font-bold text-gray-800 dark:text-white font-poppins block leading-tight">
+                DirTeck
               </span>
-              <span className="text-xs text-primary-blue font-medium block leading-tight">
-                School
+              <span className="text-xs text-accent-cyan font-medium block leading-tight">
+                Technologies
               </span>
             </div>
           </motion.div>
@@ -61,28 +61,46 @@ const Header = () => {
                 key={item.name}
                 href={item.href}
                 whileHover={{ y: -2 }}
-                className="text-gray-700 hover:text-primary-blue transition-colors font-medium"
+                className="text-gray-700 dark:text-gray-300 hover:text-accent-cyan dark:hover:text-accent-cyan transition-colors font-medium text-sm"
               >
                 {item.name}
               </motion.a>
             ))}
             
-            {/* Apply Button */}
+            {/* Theme Toggle */}
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
+            >
+              {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </motion.button>
+
+            {/* CTA Button */}
             <motion.a
-              href="#admissions"
+              href="https://t.me/DirTeckOfficial"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-primary-blue text-white px-6 py-2 rounded-full font-semibold hover:bg-primary-blue-dark transition-colors"
+              className="bg-accent-cyan text-primary-blue px-6 py-2 rounded-full font-semibold hover:bg-accent-cyan-light transition-colors"
             >
-              Apply Now
+              Get Started
             </motion.a>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center space-x-4">
             <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-full bg-gray-100 dark:bg-gray-800"
+            >
+              {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </button>
+            <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg bg-gray-100 text-gray-600"
+              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
             >
               {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
@@ -96,14 +114,14 @@ const Header = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mt-4 bg-white rounded-lg shadow-lg overflow-hidden"
+              className="md:hidden mt-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden"
             >
               <div className="py-2 space-y-1">
                 {navItems.map((item) => (
                   <a
                     key={item.name}
                     href={item.href}
-                    className="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-primary-blue transition-colors"
+                    className="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {item.name}
@@ -111,11 +129,13 @@ const Header = () => {
                 ))}
                 <div className="px-4 py-3">
                   <a
-                    href="#admissions"
-                    className="w-full bg-primary-blue text-white px-4 py-2 rounded-full font-semibold hover:bg-primary-blue-dark transition-colors block text-center"
+                    href="https://t.me/DirTeckOfficial"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-accent-cyan text-primary-blue px-4 py-2 rounded-full font-semibold hover:bg-accent-cyan-light transition-colors block text-center"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Apply Now
+                    Get Started
                   </a>
                 </div>
               </div>
